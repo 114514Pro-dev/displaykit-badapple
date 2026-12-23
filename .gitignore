@@ -1,0 +1,7 @@
+.scratch/
+bin/
+obj/
+*.dkv
+*.mp4
+__pycache__/
+offline/evidence/

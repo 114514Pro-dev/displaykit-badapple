@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Version>1.1.0</Version>
+    <SCP_SL_MANAGED Condition="'$(SCP_SL_MANAGED)' == ''">$(SCPSL_15_MANAGED)</SCP_SL_MANAGED>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="offline/**/*.cs" />
+    <Reference Include="Northwood.SCPSL;Assembly-CSharp;Assembly-CSharp-firstpass;CommandSystem.Core;LabApi;LiteNetLib4Mirror;Mirror;UnityEngine;UnityEngine.CoreModule;UnityEngine.UIElementsModule;UnityEngine.TextRenderingModule">
+      <HintPath>$(SCP_SL_MANAGED)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <EmbeddedResource Include="movie.dkv" LogicalName="movie.dkv" />
+  </ItemGroup>
+  <Target Name="CheckInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('movie.dkv')" Text="Run python bake.py path/to/movie.mp4 first." />
+    <Error Condition="!Exists('$(SCP_SL_MANAGED)/LabApi.dll')" Text="Set SCP_SL_MANAGED to the official 15.0 server Managed directory." />
+  </Target>
+</Project>
